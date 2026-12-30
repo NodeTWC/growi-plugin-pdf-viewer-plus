@@ -1,0 +1,18 @@
+{
+  "client-entry.js": {
+    "file": "assets/client-entry-Bj1rqr-x.js",
+    "name": "client-entry",
+    "src": "client-entry.js",
+    "isEntry": true,
+    "css": [
+      "assets/client-entry-Br47FkUK.css"
+    ],
+    "assets": [
+      "assets/pdf.worker.min-CIqJB0yW.mjs"
+    ]
+  },
+  "node_modules/pdfjs-dist/build/pdf.worker.min.mjs": {
+    "file": "assets/pdf.worker.min-CIqJB0yW.mjs",
+    "src": "node_modules/pdfjs-dist/build/pdf.worker.min.mjs"
+  }
+}

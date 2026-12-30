@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>PDF viewer fixture</title></head><body style="margin:20px"><div id="root"></div><script type="module">
+import React from 'react';import {createRoot} from 'react-dom/client';
+const manifest=await fetch('/dist/.vite/manifest.json').then(r=>r.json());const entry=manifest['client-entry.js'];
+for(const css of entry.css){const link=document.createElement('link');link.rel='stylesheet';link.href='/dist/'+css;document.head.append(link);}
+const h=React.createElement;const id='1234567890abcdef12345678';
+const gener={generateViewOptions:()=>({components:{a:'a',attachment:({id,name})=>h('a',{href:'/attachment/'+id},name)}}),generatePreviewOptions:()=>({components:{a:'a'}})};
+window.growiFacade={react:React,markdownRenderer:{optionsGenerators:gener}};
+await import(/* @vite-ignore */ '/dist/'+entry.file);window.pluginActivators['growi-plugin-pdf-viewer-plus'].activate();
+const A=gener.customGenerateViewOptions().components.a;const Attachment=gener.customGenerateViewOptions().components.attachment;
+createRoot(document.getElementById('root')).render(h('main',null,
+h('p',null,h(A,{href:'/attachment/'+id},'manual.pdf')),
+h('p',null,h(A,{href:'/attachment/'+id},'ordinary.png')),
+h('p',null,h(A,{href:'https://external.example/attachment/'+id},'external.pdf')),
+h('p',null,h(Attachment,{id:'abcdef1234567890abcdef12',name:'second.pdf'}))
+));
+</script></body></html>

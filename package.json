@@ -1,0 +1,33 @@
+{
+  "name": "growi-plugin-pdf-viewer-plus",
+  "version": "0.1.0",
+  "description": "Automatically preview GROWI PDF attachments locally",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "vite build",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "keywords": [
+    "growi",
+    "growi-plugin",
+    "pdf"
+  ],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "pdfjs-dist": "6.5.438"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.4.6"
+  },
+  "growiPlugin": {
+    "schemaVersion": "4",
+    "types": [
+      "script"
+    ]
+  }
+}
